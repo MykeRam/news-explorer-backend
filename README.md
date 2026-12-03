@@ -4,17 +4,17 @@ Express and MongoDB backend for the TripleTen News Explorer final project. Provi
 
 ## Project status
 
-**Stage 2: complete and accepted by the instructor.**
+TripleTen accepted the Stage 2 backend and the completed News Explorer final project. The backend implementation and Stage 3 CORS integration were merged into `main`. [Stage 2 backend PR](https://github.com/MykeRam/news-explorer-backend/pull/1), [CORS integration PR](https://github.com/MykeRam/news-explorer-backend/pull/2), [final project review](https://github.com/MykeRam/news-explorer-frontend/pull/2#issuecomment-7017954086)
 
 The backend includes user registration and sign-in, JWT authorization, protected profile and saved-article routes, ownership checks, request validation, and JSON request/error logging. The API is deployed over HTTPS.
 
-Instructor-feedback fixes and optional hardening include detailed Celebrate validation responses, custom error classes, separate error logging, Helmet, and rate limiting. Stage 2 has been merged into `main` and deployed. Stage 3 CORS integration is being developed separately on `stage-3-cors`.
-
-Stage 2 pull request: https://github.com/MykeRam/news-explorer-backend/pull/1
+Instructor-feedback fixes and hardening include detailed Celebrate validation responses, custom error classes, separate error logging, Helmet, and rate limiting.
 
 ## Deployed API
 
 **Base URL:** https://api.news-explorer-mykeram.mooo.com
+
+[Live frontend](https://news-explorer-mykeram.mooo.com/) · [Frontend source repository](https://github.com/MykeRam/news-explorer-frontend)
 
 `GET /` returns `200` and:
 
@@ -55,13 +55,13 @@ Production uses `NODE_ENV=production` and requires a `JWT_SECRET`. The MongoDB c
 
 By default, browser access is allowed from the Vite development origins `http://localhost:5173` and `http://127.0.0.1:5173`.
 
-Set `CORS_ALLOWED_ORIGINS` in the backend environment to replace that list with the origins needed for the current deployment. For example, to allow the existing GitHub Pages frontend and local development:
+Set `CORS_ALLOWED_ORIGINS` in the backend environment to replace that list. This example allows the production frontend and local Vite development.
 
 ```dotenv
-CORS_ALLOWED_ORIGINS=https://mykeram.github.io,http://localhost:5173,http://127.0.0.1:5173
+CORS_ALLOWED_ORIGINS=https://news-explorer-mykeram.mooo.com,http://localhost:5173,http://127.0.0.1:5173
 ```
 
-An origin contains only the protocol, hostname, and optional port: no path or trailing slash. When the Stage 3 frontend subdomain is registered, add its exact HTTPS origin to this list and restart the API. The Stage 3 frontend subdomain has not been selected yet.
+Use the protocol, hostname, and optional port for each origin. Restart the API after editing the allowlist.
 
 The middleware permits `GET`, `HEAD`, `POST`, `DELETE`, and `OPTIONS`, with `Authorization` and `Content-Type` request headers. It handles allowed preflight requests before authentication and rate limiting. Allowed origins receive CORS headers on API errors as well, including `401`, validation errors, and `429`; rate-limit response headers are exposed to the frontend.
 
@@ -127,6 +127,8 @@ Verified locally on October 21, 2026, after applying instructor feedback:
 - Helmet headers and per-client rate limiting, including proxy handling and IPv6 clients.
 - Lint, whitespace checks, and a production dependency audit reporting zero vulnerabilities.
 
-## Next stage
+Verified on December 3, 2026:
 
-Stage 3 covers frontend integration with the deployed backend, including authentication flows and saved articles. The Stage 2 backend and hardening changes have been merged and deployed. The CORS integration changes on `stage-3-cors` still need review and deployment with the selected frontend origins.
+- The public HTTPS health route returned `200`.
+- Both `GET /users/me` and `GET /articles` returned `401` without credentials.
+- The `/articles` preflight returned `204` with the deployed frontend as the allowed origin.
